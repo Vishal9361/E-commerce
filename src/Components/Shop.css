@@ -1,0 +1,13 @@
+.product-image-wrapper {
+  height: 200px;   /* same height for all */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain; /* full image visible */
+}

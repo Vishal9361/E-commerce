@@ -1,0 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #f6f8f7 0%, #eef3f0 100%);
+  padding-top: 72px; /* space for fixed navbar */
+  color: #173428;
+}
+
+/* Smooth scroll for in-page links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Make anchored sections account for fixed navbar height */
+#Home,
+#shop,
+#about,
+#contact {
+  scroll-margin-top: 80px;
+}
+
+.app-navbar {
+  background: linear-gradient(120deg, #1e8c64 0%, #1b7357 45%, #124f3f 100%);
+  backdrop-filter: blur(6px);
+}
+
+.nav-animated-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-animated-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 0;
+  height: 2px;
+  background: #ffd15a;
+  transition: width 0.25s ease;
+}
+
+.nav-animated-link:hover::after {
+  width: 100%;
+}
+
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #17875f 0%, #0f5f48 55%, #084336 100%);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.landing-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  z-index: 1;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.landing-bg-orb-one {
+  width: 260px;
+  height: 260px;
+  background: #ffe08a;
+  top: -80px;
+  right: -40px;
+  animation: pulseOrb 7s ease-in-out infinite;
+}
+
+.landing-bg-orb-two {
+  width: 190px;
+  height: 190px;
+  background: #74d4b1;
+  left: -50px;
+  bottom: 20px;
+  animation: pulseOrb 6s ease-in-out infinite reverse;
+}
+
+.landing-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.landing-title {
+  line-height: 1.15;
+  animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.landing-description {
+  max-width: 550px;
+  font-size: 1.03rem;
+  opacity: 0.95;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.landing-subtitle {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dbfbee;
+  animation: fadeUp 0.8s ease 0.15s forwards;
+}
+
+.landing-sofa-wrapper {
+  max-width: 520px;
+  width: 100%;
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06));
+  overflow: hidden;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.landing-sofa {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(0);
+  animation: floatSofa 6s ease-in-out infinite;
+}
+
+.landing-sofa,
+.product-image,
+.landing-room-image {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landing-btn-primary,
+.landing-btn-secondary {
+  border-radius: 999px;
+  padding: 0.64rem 1.3rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.landing-btn-primary {
+  background: linear-gradient(135deg, #ffcd4e, #f4b421);
+  color: #234133;
+  border: none;
+  box-shadow: 0 10px 24px rgba(249, 188, 41, 0.35);
+}
+
+.landing-btn-primary:hover {
+  background: linear-gradient(135deg, #ffd86f, #f7bf35);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(249, 188, 41, 0.4);
+  color: #1f392d;
+}
+
+.landing-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.landing-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.cart-btn {
+  padding: 0.4rem 1rem;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.landing-room-image-wrapper {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.18);
+}
+
+.landing-room-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f6f5 50%, #ffffff 100%);
+}
+
+.section-surface {
+  border-radius: 22px;
+  padding: 2.2rem;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 36px rgba(6, 49, 36, 0.08);
+  border: 1px solid rgba(17, 86, 63, 0.09);
+}
+
+.info-block {
+  max-width: 900px;
+}
+
+.about-list li {
+  margin-bottom: 0.45rem;
+}
+
+.contact-input {
+  border: 1px solid #d5e4dd;
+}
+
+.contact-input:focus {
+  border-color: #1a8b62;
+  box-shadow: 0 0 0 0.2rem rgba(28, 146, 100, 0.15);
+}
+
+.product-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes floatSofa {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseOrb {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.1) translateY(-10px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .landing-hero {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    min-height: auto;
+  }
+
+  .landing-sofa-wrapper {
+    max-width: 340px;
+  }
+
+  .section-surface {
+    padding: 1.4rem;
+  }
+}
